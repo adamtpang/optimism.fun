@@ -18,6 +18,7 @@ import ActionBar from '@/components/ActionBar'
 import CommitmentForm from '@/components/CommitmentForm'
 import CoordinationBoard from '@/components/CoordinationBoard'
 import ConstraintTree from '@/components/ConstraintTree'
+import OpenResearch from '@/components/OpenResearch'
 import ChartFooter from '@/components/ChartFooter'
 import { chartPackagesFor } from '@/data/chart-packages'
 import { cachedCountsByProblem, cachedListByProblem } from '@/lib/commitments-cache'
@@ -208,6 +209,8 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
         ))}
 
         <ConstraintTree problemSlug={slug} />
+
+        <OpenResearch problemSlug={slug} />
 
         <section className="site-shell py-10 border-b border-hair" id="companies">
           <h2 className="text-h2 text-ink-100">Companies working on this</h2>
