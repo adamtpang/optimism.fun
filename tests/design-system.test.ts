@@ -29,6 +29,7 @@ const CORE = [
   'src/components/CtaBoard.tsx',
   'src/components/BurdenBlock.tsx',
   'src/components/ConstraintTree.tsx',
+  'src/components/OpenResearch.tsx',
   'src/components/CoordinationBoard.tsx',
   'src/components/CommitmentForm.tsx',
   'src/components/CiteThis.tsx',
