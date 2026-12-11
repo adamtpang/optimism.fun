@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-export const revalidate = 300
+export const revalidate = 3600
 
 const EARTHSET = [
   { media: '(max-width: 767px)', avif: '/media/earthset-828.avif', webp: '/media/earthset-828.webp' },

@@ -39,8 +39,8 @@ export function generateStaticParams() {
   return problems.map((p) => ({ slug: p.slug }))
 }
 
-/** Prerendered, refreshed every 5 minutes; approving a commitment refreshes it at once. */
-export const revalidate = 300
+/** Prerendered, refreshed hourly; approving a commitment refreshes it at once. */
+export const revalidate = 3600
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params

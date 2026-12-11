@@ -25,8 +25,8 @@ import {
 
 export const COMMITMENTS_TAG = 'commitments'
 
-/** Five minutes. The floor is set by approval, which revalidates immediately. */
-const WINDOW = 300
+/** One hour. The floor is set by approval, which revalidates immediately. */
+const WINDOW = 3600
 
 export const cachedListByProblem = (problemSlug: string): Promise<Commitment[]> =>
   unstable_cache(
