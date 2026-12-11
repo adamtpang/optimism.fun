@@ -5,8 +5,6 @@ import Footer from '@/components/Footer'
 import ResearchDesk from '@/components/ResearchDesk'
 import { isExaConfigured } from '@/lib/sources/exa'
 
-export const dynamic = 'force-dynamic'
-
 export const metadata: Metadata = {
   title: 'Research | optimism.fun',
   description:

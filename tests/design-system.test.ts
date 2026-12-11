@@ -14,6 +14,7 @@ const CORE = [
   'src/app/page.tsx',
   'src/app/p/[slug]/page.tsx',
   'src/app/quests/page.tsx',
+  'src/app/quests/QuestsPage.tsx',
   'src/app/good-quests/page.tsx',
   'src/app/methodology/page.tsx',
   'src/app/figures/[slug]/page.tsx',

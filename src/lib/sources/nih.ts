@@ -7,8 +7,10 @@
  * research frontier is pushing on a problem. The $-weighted version (summing
  * award_amount) needs pagination and lands with DB persistence later.
  *
- * Note: this is a POST API, so Next's data cache does not apply — the page's
- * own ISR revalidation is what bounds request frequency.
+ * Note: this is a POST API. Next's data cache only stores a POST when the
+ * fetch names a revalidate window (the body is part of the cache key), so the
+ * call below sets one. Without it the fetch is uncached and forces every page
+ * that renders it to run per request.
  */
 
 export type NihResult = {
@@ -44,14 +46,14 @@ function latestCompleteFiscalYear(now = new Date()): number {
 
 export function fetchNihProjectCount(
   searchText: string,
-  opts: { fiscalYear?: number } = {},
+  opts: { fiscalYear?: number; revalidateSeconds?: number } = {},
 ): Promise<NihResult | null> {
   return enqueue(() => fetchNihProjectCountNow(searchText, opts))
 }
 
 async function fetchNihProjectCountNow(
   searchText: string,
-  opts: { fiscalYear?: number } = {},
+  opts: { fiscalYear?: number; revalidateSeconds?: number } = {},
 ): Promise<NihResult | null> {
   const fiscalYear = opts.fiscalYear ?? latestCompleteFiscalYear()
 
@@ -71,7 +73,7 @@ async function fetchNihProjectCountNow(
         },
         limit: 1,
       }),
-      cache: 'no-store',
+      next: { revalidate: opts.revalidateSeconds ?? 86400 },
     })
     if (!res.ok) return null
 

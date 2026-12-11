@@ -77,7 +77,7 @@ export async function POST(req: Request) {
         feeds.usaSpendingTerm
           ? fetchUsaSpendingAwards(feeds.usaSpendingTerm, { revalidateSeconds: 0 })
           : null,
-        feeds.nihSearch ? fetchNihProjectCount(feeds.nihSearch) : null,
+        feeds.nihSearch ? fetchNihProjectCount(feeds.nihSearch, { revalidateSeconds: 0 }) : null,
         feeds.fdaCategory
           ? fetchFdaShortages({ category: feeds.fdaCategory, revalidateSeconds: 0 })
           : null,

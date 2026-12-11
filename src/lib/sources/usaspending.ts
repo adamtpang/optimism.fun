@@ -72,8 +72,10 @@ async function fetchNow(
         },
       }),
       signal: AbortSignal.timeout(15_000),
-      // POST is not cached by Next's data cache; the page's own ISR bounds it.
-      cache: 'no-store',
+      // A POST enters Next's data cache only with an explicit revalidate window
+      // (the body is part of the key). Without one the fetch is uncached and
+      // makes /demand and /underserved render on every request.
+      next: { revalidate: opts.revalidateSeconds ?? 86400 },
     })
     if (!res.ok) return null
 
