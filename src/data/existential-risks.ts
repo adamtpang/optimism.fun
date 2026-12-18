@@ -1,7 +1,11 @@
+import type { QuestStage } from '@/lib/quest-stage'
+
 export type ExistentialQuest = {
   title: string
   wedge: string
   proof: string
+  /** Where it stands. Absent means open. */
+  stage?: QuestStage
 }
 
 export type ExistentialRisk = {
