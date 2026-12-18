@@ -4,6 +4,8 @@
  * it wrong, what we found) sits behind a toggle.
  */
 import { getConstraintTree, type Constraint } from '@/data/constraints'
+import QuestStageBadge, { QuestStageLegend } from '@/components/QuestStageBadge'
+import { stageOf } from '@/lib/quest-stage'
 
 const WHO = { talent: 'Work', capital: 'Fund', operator: 'Run' } as const
 
@@ -18,7 +20,7 @@ function Node({ c, binding, nested }: { c: Constraint; binding: string; nested?:
           {c.entryPoints.map((e) => (
             <li key={e.action} className="text-small text-ink-300">
               <span className="first-letter:uppercase text-small text-primary mr-2">{WHO[e.who]}</span>
-              {e.action}
+              {e.action} <QuestStageBadge stage={stageOf(e)} />
             </li>
           ))}
         </ul>
@@ -48,7 +50,10 @@ export default function ConstraintTree({ problemSlug }: { problemSlug: string })
   return (
     <section id="why-unsolved" className="border-b border-hair">
       <div className="site-shell py-10">
-        <h2 className="text-h2 text-ink-100 mb-6">Why it is not solved yet</h2>
+        <h2 className="text-h2 text-ink-100">Why it is not solved yet</h2>
+        <div className="mt-2 mb-6">
+          <QuestStageLegend />
+        </div>
         <div className="space-y-8">
           {t.root.map((c) => (
             <Node key={c.id} c={c} binding={t.bindingId} />

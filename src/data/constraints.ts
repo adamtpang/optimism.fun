@@ -1,3 +1,4 @@
+import type { QuestStage } from '@/lib/quest-stage'
 /**
  * Constraint trees: why each problem is not solved yet.
  *
@@ -60,7 +61,7 @@ export type Constraint = {
   /** What one more team changes versus the counterfactual. */
   additionality: { level: Level; why: string }
   /** Concrete things a person can commit to. */
-  entryPoints: { who: 'talent' | 'capital' | 'operator'; action: string }[]
+  entryPoints: { who: 'talent' | 'capital' | 'operator'; action: string; stage?: QuestStage }[]
   sources: Source[]
   children?: Constraint[]
 }

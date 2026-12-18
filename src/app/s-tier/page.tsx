@@ -5,6 +5,8 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import DataFreshness from '@/components/DataFreshness'
 import { existentialRisks } from '@/data/existential-risks'
+import QuestStageBadge, { QuestStageLegend } from '@/components/QuestStageBadge'
+import { stageOf } from '@/lib/quest-stage'
 import { listDiscoveries } from '@/data/discoveries'
 import DiscoveryList from '@/components/DiscoveryList'
 import CtaBoard from '@/components/CtaBoard'
@@ -116,10 +118,18 @@ export default function STierPage() {
                           <p className="font-mono text-small uppercase text-ink-500">Buildable quests</p>
                           <span className="font-mono text-small text-ink-600">proof, not aspiration</span>
                         </div>
+                        <div className="py-3 border-b border-hair">
+                          <QuestStageLegend />
+                        </div>
                         {risk.quests.map((quest, index) => (
                           <div key={quest.title} className="grid md:grid-cols-[2rem_13rem_minmax(0,1fr)] gap-3 md:gap-5 py-5 border-b border-hair last:border-b-0">
                             <span className="font-mono text-small tabular-nums text-ink-600">{String(index + 1).padStart(2, '0')}</span>
-                            <h3 className="font-serif text-lg text-ink-100 leading-snug">{quest.title}</h3>
+                            <div className="min-w-0">
+                              <h3 className="font-serif text-lg text-ink-100 leading-snug">{quest.title}</h3>
+                              <div className="mt-2">
+                                <QuestStageBadge stage={stageOf(quest)} />
+                              </div>
+                            </div>
                             <div className="min-w-0">
                               <p className="text-sm leading-relaxed text-ink-400">{quest.wedge}</p>
                               <p className="mt-2 font-mono text-small leading-relaxed text-terminal-green">

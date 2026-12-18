@@ -31,6 +31,7 @@ const CORE = [
   'src/components/BurdenBlock.tsx',
   'src/components/ConstraintTree.tsx',
   'src/components/OpenResearch.tsx',
+  'src/components/QuestStageBadge.tsx',
   'src/components/CoordinationBoard.tsx',
   'src/components/CommitmentForm.tsx',
   'src/components/CiteThis.tsx',
