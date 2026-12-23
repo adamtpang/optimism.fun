@@ -1,4 +1,4 @@
-import type { FeaturedFigure } from '@/data/featured-figure'
+import type { Figure } from '@/data/figures'
 
 /**
  * A figure: one finding, its chart on the gridded plot surface, the facts as
@@ -11,7 +11,7 @@ export default function FigureCard({
   titleAs: Title = 'h2',
   href,
 }: {
-  figure: FeaturedFigure
+  figure: Figure
   children?: React.ReactNode
   /** h1 on the figure's own page, h2 where it is embedded. */
   titleAs?: 'h1' | 'h2'

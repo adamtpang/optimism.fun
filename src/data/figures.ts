@@ -2,8 +2,6 @@
  * Figures: one finding each, made by hand. Every number was opened on its
  * source page on the date in `updated`. To change a number, reopen the source
  * first. To add a figure, add an object; do not generate these.
- *
- * The first figure in the list is the one on the homepage.
  */
 export type FigureSource = { label: string; url: string }
 

@@ -53,7 +53,8 @@ Rules, each checkable on a screenshot:
 
 Signature element: the figure (`src/components/FigureCard.tsx`), a finding, its
 chart on the grid, a ledger of facts, sources, and the class buttons beneath.
-The first one is on the homepage, fed by `src/data/featured-figure.ts`.
+The homepage leads with the problem map (`src/components/ProblemMap.tsx`), fed
+by `src/lib/problem-map.ts`.
 
 Library decision: keep shadcn/ui and Radix for forms and dialogs (already
 installed, fully themeable). Charts are plain HTML and SVG for now. Observable
