@@ -8,10 +8,8 @@ import HeroMedia from '@/components/media/HeroMedia'
 import Broll from '@/components/media/Broll'
 import Credit from '@/components/media/Credit'
 import { mediaCredit } from '@/components/media/credits'
-import FigureCard from '@/components/FigureCard'
-import ClassActionBar from '@/components/ClassActionBar'
-import { featuredFigure } from '@/data/featured-figure'
-import { commitHref } from '@/lib/visitor-classes'
+import ProblemMap from '@/components/ProblemMap'
+import { BLOCKER_LABEL, problemMapRows } from '@/lib/problem-map'
 import RankedProblems from '@/components/RankedProblems'
 import SupplyDemandTable from '@/components/SupplyDemandTable'
 import { balanceRows } from '@/lib/sourced-balance'
@@ -82,17 +80,7 @@ export default function Home() {
 
         <section className="py-10 md:py-14">
           <Container>
-            <div>
-              <FigureCard figure={featuredFigure} href={`/figures/${featuredFigure.slug}`}>
-                <ClassActionBar
-                  hrefs={{
-                    patron: commitHref(featuredFigure.problemSlug, 'patron'),
-                    founder: commitHref(featuredFigure.problemSlug, 'founder'),
-                    researcher: commitHref(featuredFigure.problemSlug, 'researcher'),
-                  }}
-                />
-              </FigureCard>
-            </div>
+            <ProblemMap rows={problemMapRows()} labels={BLOCKER_LABEL} updated={updated} />
 
             <p className="text-small mt-5 flex flex-wrap gap-x-5 gap-y-1">
               <Link href="#problems" className="inline-flex items-center min-h-11 text-primary underline">
